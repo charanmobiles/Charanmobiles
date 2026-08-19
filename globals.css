@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui;
+  --font-body: "Inter", ui-sans-serif, system-ui;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-brand-ink antialiased;
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Respect reduced-motion preference: kill decorative animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Casual-copy protection for product imagery ---------- */
+/* This is a deterrent, not real protection — screenshots and dev
+   tools can always capture pixels. It just removes the easy path. */
+.protected-image {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: auto;
+}
+.protected-image img {
+  pointer-events: none;
+}
+
+/* ---------- Loading skeleton ---------- */
+.skeleton {
+  background: linear-gradient(90deg, #eef2f8 25%, #f7fafd 37%, #eef2f8 63%);
+  background-size: 400px 100%;
+  @apply animate-shimmer rounded-xl;
+}
+
+/* ---------- Focus visibility (accessibility, kept even with motion off) ---------- */
+:focus-visible {
+  outline: 2px solid theme("colors.brand.blue");
+  outline-offset: 2px;
+}
+
+/* ---------- Card hover micro-interaction ---------- */
+.product-card {
+  @apply transition-transform duration-200 ease-out will-change-transform;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Subtle lime glow used behind the hero devices ---------- */
+.lime-glow {
+  background: radial-gradient(closest-side, rgba(184, 243, 74, 0.35), transparent 70%);
+}
+.blue-glow {
+  background: radial-gradient(closest-side, rgba(23, 105, 224, 0.25), transparent 70%);
+}
